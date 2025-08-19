@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Camera Card -->
+<div class="card">
+    <h1>Rubik's Cube Solver</h1>
+    <video id="video" autoplay playsinline></video>
+    <div class="controls">
+        <button id="capture">📸 Capture Face</button>
+        <button id="solve">🧩 Solve Cube</button>
+    </div>
+    <div id="output"></div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/cubejs/lib/cube.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    const video = document.getElementById('video');
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => { video.srcObject = stream; })
+        .catch(err => { console.error("Camera error:", err); });
+</script>
+
+</body>
+</html>
+
+
+
